@@ -29,6 +29,18 @@
   <canvas id="circuit-canvas" aria-hidden="true"></canvas>
   <div class="noise" aria-hidden="true"></div>
   <div class="pointer-glow" aria-hidden="true"></div>
+  <svg class="ambient-circuit" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g>
+      <path d="M-40 160h250l54 54h260l42-42h190"></path>
+      <path d="M1640 310h-240l-48 48h-205l-62-62H870"></path>
+      <path d="M80 850h260l74-74h214l44 44h208"></path>
+      <path d="M1530 760h-190l-70-70h-250l-46 46H810"></path>
+      <circle cx="264" cy="214" r="5"></circle><circle cx="756" cy="172" r="5"></circle>
+      <circle cx="1352" cy="358" r="5"></circle><circle cx="1020" cy="690" r="5"></circle>
+      <circle cx="414" cy="776" r="5"></circle><circle cx="1270" cy="690" r="5"></circle>
+    </g>
+  </svg>
+  <div class="ambient-lights" aria-hidden="true"><i></i><i></i><i></i></div>
 
   <header class="site-header">
     <a class="brand magnetic" href="#home" aria-label="Sai Deepak, back to home">
@@ -86,9 +98,9 @@
             <a href="tel:+919821245069">+91 98212 45069</a>
           </div>
           <div class="hero-proof reveal" aria-label="Portfolio highlights">
-            <span><b>05</b> public repositories</span>
-            <span><b>03</b> core ECE domains</span>
-            <span><b>100%</b> automated checks passing</span>
+            <span><b data-count="5" data-pad="2">05</b> public repositories</span>
+            <span><b data-count="3" data-pad="2">03</b> core ECE domains</span>
+            <span><b data-count="100" data-suffix="%">100%</b> automated checks passing</span>
           </div>
         </div>
 
@@ -169,7 +181,7 @@
       <div class="about-stats reveal">
         <article class="stat-card tilt-card">
           <span class="stat-label">CURRENT STAGE</span>
-          <strong>02<sup>nd</sup></strong>
+          <strong><span data-count="2" data-pad="2">02</span><sup>nd</sup></strong>
           <p>Year of ECE</p>
         </article>
         <article class="stat-card tilt-card">
@@ -179,7 +191,7 @@
         </article>
         <article class="stat-card tilt-card">
           <span class="stat-label">PUBLIC BUILDS</span>
-          <strong>05</strong>
+          <strong data-count="5" data-pad="2">05</strong>
           <p>Separate, tested GitHub repositories</p>
         </article>
         <article class="stat-card stat-card-wide tilt-card">

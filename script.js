@@ -112,6 +112,44 @@
     }, 1800);
   }
 
+  const counters = [...document.querySelectorAll("[data-count]")];
+  const renderCounter = (element, value) => {
+    const padding = Number(element.dataset.pad || 0);
+    const suffix = element.dataset.suffix || "";
+    element.textContent = String(Math.round(value)).padStart(padding, "0") + suffix;
+  };
+  const animateCounter = element => {
+    const target = Number(element.dataset.count || 0);
+    if (reduceMotion) {
+      renderCounter(element, target);
+      return;
+    }
+    const startedAt = performance.now();
+    const duration = 1050;
+    const tick = now => {
+      const progress = Math.min(1, (now - startedAt) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      renderCounter(element, target * eased);
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if ("IntersectionObserver" in window) {
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.65 });
+    counters.forEach(counter => {
+      renderCounter(counter, 0);
+      counterObserver.observe(counter);
+    });
+  } else {
+    counters.forEach(counter => renderCounter(counter, Number(counter.dataset.count || 0)));
+  }
+
   const toast = document.querySelector(".toast");
   const showToast = message => {
     if (!toast) return;
