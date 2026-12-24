@@ -4,9 +4,14 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
 
-  window.addEventListener("load", () => {
-    document.querySelector(".loading-screen")?.classList.add("is-hidden");
-  });
+  const hideLoadingScreen = () => document.querySelector(".loading-screen")?.classList.add("is-hidden");
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", hideLoadingScreen, { once: true });
+  } else {
+    hideLoadingScreen();
+  }
+  window.addEventListener("load", hideLoadingScreen, { once: true });
+  window.setTimeout(hideLoadingScreen, 700);
 
   const header = document.querySelector(".site-header");
   const progressBar = document.querySelector(".scroll-progress span");
