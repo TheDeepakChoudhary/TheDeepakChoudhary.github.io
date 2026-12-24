@@ -12,12 +12,15 @@
   }
   window.addEventListener("load", hideLoadingScreen, { once: true });
   window.setTimeout(hideLoadingScreen, 700);
-
   const header = document.querySelector(".site-header");
   const progressBar = document.querySelector(".scroll-progress span");
   const parallaxItems = [...document.querySelectorAll("[data-parallax]")];
   let scrollFrame = 0;
+  let previousScrollY = window.scrollY;
+  let scrollDirection = "down";
   const updateScrollEffects = () => {
+    scrollDirection = window.scrollY >= previousScrollY ? "down" : "up";
+    previousScrollY = window.scrollY;
     header?.classList.toggle("scrolled", window.scrollY > 24);
     const scrollRange = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     if (progressBar) progressBar.style.transform = `scaleX(${Math.min(1, scrollY / scrollRange)})`;
@@ -69,6 +72,125 @@
   } else {
     revealItems.forEach(item => item.classList.add("in-view"));
   }
+
+  const dustTargets = [...document.querySelectorAll([
+    ".section-heading",
+    ".about-grid",
+    ".about-stats",
+    ".background-intro",
+    ".education-grid",
+    ".principles-grid",
+    ".focus-intro",
+    ".engineering-visual",
+    ".track-label",
+    ".skill-card",
+    ".toolkit-cloud",
+    ".roadmap-head",
+    ".project-explorer",
+    ".github-panel",
+    ".contact-main",
+    ".contact-details"
+  ].join(","))];
+  dustTargets.forEach(target => target.classList.add("dust-reactive"));
+
+  let activeDust = 0;
+  const dustColors = ["#c79262", "#a7663e", "#e3ad7c", "#68f9c9", "#f4d2b4"];
+  const spawnDust = (target, returning = false, centered = false) => {
+    if (reduceMotion || activeDust > 120) return;
+    const rect = target.getBoundingClientRect();
+    const left = Math.max(18, rect.left);
+    const right = Math.min(window.innerWidth - 18, rect.right);
+    if (right <= left) return;
+    const escapedTop = rect.bottom < window.innerHeight * 0.22;
+    const edgeY = escapedTop ? 54 : window.innerHeight - 54;
+    const count = window.innerWidth < 760 ? 13 : Math.min(28, Math.max(17, Math.round((right - left) / 42)));
+    for (let index = 0; index < count; index += 1) {
+      const fragment = document.createElement("i");
+      const atom = index % 5 === 0;
+      fragment.className = `dust-fragment${atom ? " atom" : ""}${returning ? " returning" : ""}`;
+      const x = left + Math.random() * (right - left);
+      const y = centered
+        ? Math.max(50, Math.min(window.innerHeight - 50, rect.top + rect.height * (0.18 + Math.random() * 0.64)))
+        : edgeY + (Math.random() - 0.5) * 46;
+      const verticalDirection = escapedTop ? -1 : 1;
+      fragment.style.setProperty("--dust-x", `${x}px`);
+      fragment.style.setProperty("--dust-y", `${y}px`);
+      fragment.style.setProperty("--dust-dx", `${(Math.random() - 0.5) * (centered ? 150 : 210)}px`);
+      fragment.style.setProperty("--dust-dy", `${verticalDirection * (35 + Math.random() * 115)}px`);
+      fragment.style.setProperty("--dust-rot", `${(Math.random() - 0.5) * 680}deg`);
+      fragment.style.setProperty("--dust-size", `${atom ? 7 + Math.random() * 5 : 2 + Math.random() * 4}px`);
+      fragment.style.setProperty("--dust-life", `${650 + Math.random() * 520}ms`);
+      fragment.style.setProperty("--dust-color", dustColors[Math.floor(Math.random() * dustColors.length)]);
+      document.body.append(fragment);
+      activeDust += 1;
+      fragment.addEventListener("animationend", () => {
+        fragment.remove();
+        activeDust = Math.max(0, activeDust - 1);
+      }, { once: true });
+    }
+  };
+
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const seenDustTargets = new WeakSet();
+    const leftViewport = new WeakSet();
+    const dustObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const target = entry.target;
+        if (entry.isIntersecting) {
+          if (leftViewport.has(target)) {
+            target.classList.remove("dust-faded");
+            target.classList.add("dust-reforming");
+            target.style.setProperty("--dust-shift", scrollDirection === "down" ? "18px" : "-18px");
+            spawnDust(target, true);
+            window.setTimeout(() => target.classList.remove("dust-reforming"), 780);
+          }
+          seenDustTargets.add(target);
+          return;
+        }
+        if (!seenDustTargets.has(target)) return;
+        target.style.setProperty("--dust-shift", scrollDirection === "down" ? "-16px" : "16px");
+        target.classList.add("dust-faded");
+        leftViewport.add(target);
+        spawnDust(target);
+      });
+    }, { threshold: 0.08, rootMargin: "-5% 0px -5%" });
+    dustTargets.forEach(target => dustObserver.observe(target));
+  }
+
+  const projectTabs = [...document.querySelectorAll(".project-tab")];
+  const projectPanels = [...document.querySelectorAll(".project-detail")];
+  const activateProject = projectKey => {
+    const nextTab = projectTabs.find(tab => tab.dataset.project === projectKey);
+    const nextPanel = projectPanels.find(panel => panel.dataset.projectPanel === projectKey);
+    if (!nextTab || !nextPanel || nextTab.classList.contains("active")) return;
+    projectTabs.forEach(tab => {
+      const active = tab === nextTab;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+    projectPanels.forEach(panel => {
+      panel.classList.remove("active");
+      panel.hidden = panel !== nextPanel;
+    });
+    nextPanel.classList.add("active");
+    spawnDust(nextPanel, true, true);
+  };
+  projectTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateProject(tab.dataset.project));
+    if (finePointer && !reduceMotion) tab.addEventListener("pointerenter", () => activateProject(tab.dataset.project));
+    tab.addEventListener("keydown", event => {
+      if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      let nextIndex = index;
+      if (["ArrowDown", "ArrowRight"].includes(event.key)) nextIndex = (index + 1) % projectTabs.length;
+      if (["ArrowUp", "ArrowLeft"].includes(event.key)) nextIndex = (index - 1 + projectTabs.length) % projectTabs.length;
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = projectTabs.length - 1;
+      activateProject(projectTabs[nextIndex].dataset.project);
+      projectTabs[nextIndex].focus();
+    });
+  });
 
   const sections = [...document.querySelectorAll("main section[id]")];
   const navLinks = [...document.querySelectorAll(".site-nav a")];
@@ -194,7 +316,7 @@
       }
     }, { passive: true });
     document.documentElement.addEventListener("pointerleave", () => cursorRing?.classList.remove("visible"));
-    document.querySelectorAll("a, button, .tilt-card, .timeline-item").forEach(element => {
+    document.querySelectorAll("a, button, .tilt-card, .project-detail").forEach(element => {
       element.addEventListener("pointerenter", () => cursorRing?.classList.add("interactive"));
       element.addEventListener("pointerleave", () => cursorRing?.classList.remove("interactive"));
     });
@@ -235,14 +357,6 @@
       });
       element.addEventListener("pointerleave", () => { element.style.transform = ""; });
     });
-
-    document.querySelectorAll(".timeline-item").forEach(item => {
-      item.addEventListener("pointermove", event => {
-        const rect = item.getBoundingClientRect();
-        item.style.setProperty("--project-x", `${event.clientX - rect.left}px`);
-        item.style.setProperty("--project-y", `${event.clientY - rect.top}px`);
-      });
-    });
   }
 
   const canvas = document.getElementById("circuit-canvas");
@@ -264,6 +378,7 @@
         this.size = Math.random() * 1.2 + 0.45;
         this.alpha = Math.random() * 0.35 + 0.1;
         this.pulse = Math.random() * Math.PI * 2;
+        this.warm = Math.random() < 0.72;
       }
       update() {
         this.x += this.vx;
@@ -283,7 +398,9 @@
         const pulseAlpha = this.alpha * (0.65 + Math.sin(this.pulse) * 0.35);
         context.beginPath();
         context.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        context.fillStyle = `rgba(104, 249, 201, ${pulseAlpha})`;
+        context.fillStyle = this.warm
+          ? `rgba(199, 146, 98, ${pulseAlpha})`
+          : `rgba(104, 249, 201, ${pulseAlpha * 0.8})`;
         context.fill();
       }
     }
@@ -320,7 +437,7 @@
             context.lineTo(a.x, b.y);
             context.lineTo(b.x, b.y);
           }
-          context.strokeStyle = `rgba(112, 165, 255, ${alpha})`;
+          context.strokeStyle = `rgba(167, 102, 62, ${alpha * 1.15})`;
           context.lineWidth = 0.65;
           context.stroke();
         }

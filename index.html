@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="M. Sai Deepak — Electronics and Communication Engineering student at NMIT, Bengaluru, exploring embedded systems, VLSI, signal processing, and the software that powers them.">
-  <meta name="theme-color" content="#05070f">
+  <meta name="theme-color" content="#080503">
   <meta property="og:title" content="M. Sai Deepak — ECE Portfolio">
   <meta property="og:description" content="Building at the intersection of circuits, code, and intelligent systems.">
   <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070f'/%3E%3Cpath d='M13 20h15l8 12-8 12H13l8-12-8-12Zm38 0H38l8 12-8 12h13l-8-12 8-12Z' fill='none' stroke='%2368f9c9' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080503'/%3E%3Cpath d='M13 20h15l8 12-8 12H13l8-12-8-12Zm38 0H38l8 12-8 12h13l-8-12 8-12Z' fill='none' stroke='%23c79262' stroke-width='4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"M. Sai Deepak","email":"mailto:saideepakchoudhary@gmail.com","telephone":"+91 98212 45069","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"affiliation":{"@type":"CollegeOrUniversity","name":"Nitte Meenakshi Institute of Technology"},"sameAs":["https://github.com/TheDeepakChoudhary"]}</script>
 </head>
@@ -48,7 +48,7 @@
         <path d="M5 13h15l7 11-7 11H5l7-11L5 13Zm38 0H31l7 11-7 11h12l-7-11 7-11Z"></path>
         <circle cx="24" cy="24" r="2.5"></circle>
       </svg>
-      <span>MSD<span class="brand-dot">.</span></span>
+      <span>M. Sai Deepak<span class="brand-dot">.</span></span>
     </a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -366,66 +366,76 @@
         <p>Five public repositories spanning embedded firmware, RTL, TinyML, algorithms, and real-time telemetry. Every project includes documentation and automated tests.</p>
       </div>
 
-      <div class="timeline">
-        <article class="timeline-item reveal">
-          <div class="timeline-marker"><span>01</span></div>
-          <div class="timeline-meta"><span>EMBEDDED / IOT</span><span>TESTS PASSING</span></div>
-          <div class="timeline-copy">
-            <h3>ESP32 Smart Environment Node</h3>
-            <p><span class="project-purpose">WHAT IT DOES</span>Reads environmental sensors, smooths noisy ADC values, reconnects to Wi-Fi and MQTT automatically, and publishes structured telemetry for downstream dashboards.</p>
-            <p class="project-state"><b>BUILT</b> Firmware · simulator · payload tests <b>NEXT</b> Physical sensor calibration</p>
-            <a class="repo-link" href="https://github.com/TheDeepakChoudhary/esp32-environment-node" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
-          </div>
-          <div class="timeline-tools"><span>ESP32</span><span>C++</span><span>MQTT</span></div>
-        </article>
+      <div class="project-explorer reveal dust-reactive" data-project-explorer>
+        <div class="project-selector" role="tablist" aria-label="Select a project">
+          <button class="project-tab active" id="project-tab-environment" type="button" role="tab" aria-selected="true" aria-controls="project-environment" data-project="environment">
+            <span class="project-icon">EN</span><span><strong>Environment Node</strong><small>ESP32 sensor telemetry</small></span><i>01</i>
+          </button>
+          <button class="project-tab" id="project-tab-traffic" type="button" role="tab" aria-selected="false" aria-controls="project-traffic" data-project="traffic" tabindex="-1">
+            <span class="project-icon">FP</span><span><strong>Traffic Controller</strong><small>FPGA safety logic</small></span><i>02</i>
+          </button>
+          <button class="project-tab" id="project-tab-gesture" type="button" role="tab" aria-selected="false" aria-controls="project-gesture" data-project="gesture" tabindex="-1">
+            <span class="project-icon">ML</span><span><strong>Gesture Classifier</strong><small>TinyML on motion data</small></span><i>03</i>
+          </button>
+          <button class="project-tab" id="project-tab-algorithms" type="button" role="tab" aria-selected="false" aria-controls="project-algorithms" data-project="algorithms" tabindex="-1">
+            <span class="project-icon">AL</span><span><strong>Algorithms Lab</strong><small>Engineering computation</small></span><i>04</i>
+          </button>
+          <button class="project-tab" id="project-tab-dashboard" type="button" role="tab" aria-selected="false" aria-controls="project-dashboard" data-project="dashboard" tabindex="-1">
+            <span class="project-icon">IO</span><span><strong>Telemetry Dashboard</strong><small>Live device monitoring</small></span><i>05</i>
+          </button>
+        </div>
 
-        <article class="timeline-item reveal">
-          <div class="timeline-marker"><span>02</span></div>
-          <div class="timeline-meta"><span>RTL / FPGA</span><span>TESTS PASSING</span></div>
-          <div class="timeline-copy">
-            <h3>FPGA Traffic Controller</h3>
-            <p><span class="project-purpose">WHAT IT DOES</span>Controls north/south and east/west traffic through a safe six-state sequence, inserts all-red intervals, and forces every direction red during an emergency.</p>
-            <p class="project-state"><b>BUILT</b> RTL · reference model · testbench <b>NEXT</b> FPGA pin mapping and board validation</p>
-            <a class="repo-link" href="https://github.com/TheDeepakChoudhary/fpga-traffic-controller" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
-          </div>
-          <div class="timeline-tools"><span>Verilog</span><span>FSM</span><span>FPGA</span></div>
-        </article>
+        <div class="project-stage" aria-live="polite">
+          <article class="project-detail active" id="project-environment" role="tabpanel" aria-labelledby="project-tab-environment" data-project-panel="environment">
+            <header><span class="detail-icon">EN</span><div><p>EMBEDDED SYSTEMS / IOT</p><h3>ESP32 Smart Environment Node</h3></div><span class="project-live"><i></i> PUBLIC BUILD</span></header>
+            <p class="project-lead">A resilient ESP32 firmware project that converts raw environmental readings into clean, structured telemetry ready for monitoring systems.</p>
+            <div class="project-detail-grid">
+              <section><h4>What it does</h4><ul><li>Reads temperature, humidity, air-quality, and signal-strength values from configurable sensor inputs.</li><li>Smooths unstable ADC readings with a moving-average filter before transmission.</li><li>Automatically recovers from Wi-Fi or MQTT interruptions without freezing the device loop.</li><li>Publishes timestamped JSON payloads that can be consumed by dashboards or cloud services.</li></ul></section>
+              <aside><h4>Built with</h4><p>ESP32, C++, PlatformIO, MQTT, JSON, sensor simulation, unit tests, GitHub Actions</p><div class="build-state"><span>BUILT</span>Firmware · simulator · payload tests</div><div class="build-state next"><span>NEXT</span>Physical sensor calibration</div></aside>
+            </div>
+            <footer><a class="repo-link" href="https://github.com/TheDeepakChoudhary/esp32-environment-node" target="_blank" rel="noreferrer">Open repository <span>↗</span></a><span class="checks"><i></i> Automated checks passing</span></footer>
+          </article>
 
-        <article class="timeline-item reveal">
-          <div class="timeline-marker"><span>03</span></div>
-          <div class="timeline-meta"><span>TINYML / DSP</span><span>TESTS PASSING</span></div>
-          <div class="timeline-copy">
-            <h3>TinyML Gesture Classifier</h3>
-            <p><span class="project-purpose">WHAT IT DOES</span>Transforms six-axis IMU windows into statistical features, trains a gesture classifier, evaluates unseen samples, and exports the model as C arrays.</p>
-            <p class="project-state"><b>BUILT</b> Training · evaluation · C export <b>NEXT</b> Real IMU collection and on-device inference</p>
-            <a class="repo-link" href="https://github.com/TheDeepakChoudhary/tinyml-gesture-classifier" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
-          </div>
-          <div class="timeline-tools"><span>DSP</span><span>TinyML</span><span>IMU</span></div>
-        </article>
+          <article class="project-detail" id="project-traffic" role="tabpanel" aria-labelledby="project-tab-traffic" data-project-panel="traffic" hidden>
+            <header><span class="detail-icon">FP</span><div><p>DIGITAL DESIGN / FPGA</p><h3>FPGA Traffic Controller</h3></div><span class="project-live"><i></i> PUBLIC BUILD</span></header>
+            <p class="project-lead">A hardware-described traffic controller designed around safe state transitions, predictable timing, and an emergency override that never creates conflicting green signals.</p>
+            <div class="project-detail-grid">
+              <section><h4>What it does</h4><ul><li>Sequences north/south and east/west traffic through a deterministic six-state finite-state machine.</li><li>Places an all-red safety interval between direction changes to prevent unsafe overlap.</li><li>Forces every signal red immediately when the emergency input is asserted.</li><li>Compares RTL behavior against a reference model across normal and edge-case scenarios.</li></ul></section>
+              <aside><h4>Built with</h4><p>Verilog, RTL, finite-state machines, Icarus Verilog, Python reference model, testbench, GitHub Actions</p><div class="build-state"><span>BUILT</span>RTL · reference model · testbench</div><div class="build-state next"><span>NEXT</span>FPGA pin mapping and board validation</div></aside>
+            </div>
+            <footer><a class="repo-link" href="https://github.com/TheDeepakChoudhary/fpga-traffic-controller" target="_blank" rel="noreferrer">Open repository <span>↗</span></a><span class="checks"><i></i> Automated checks passing</span></footer>
+          </article>
 
-        <article class="timeline-item timeline-support reveal">
-          <div class="timeline-marker"><span>04</span></div>
-          <div class="timeline-meta"><span>CS / SIGNALS</span><span>TESTS PASSING</span></div>
-          <div class="timeline-copy">
-            <h3>Engineering Algorithms Lab</h3>
-            <p><span class="project-purpose">WHAT IT DOES</span>Implements the algorithms behind streaming sensor buffers, signal filtering, spectral analysis, network routing, and efficient lookup in clear Python and C++.</p>
-            <p class="project-state"><b>BUILT</b> Core algorithms · demos · unit tests <b>NEXT</b> FFT implementation and performance benchmarks</p>
-            <a class="repo-link" href="https://github.com/TheDeepakChoudhary/engineering-algorithms-lab" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
-          </div>
-          <div class="timeline-tools"><span>C++</span><span>Python</span><span>DSA</span></div>
-        </article>
+          <article class="project-detail" id="project-gesture" role="tabpanel" aria-labelledby="project-tab-gesture" data-project-panel="gesture" hidden>
+            <header><span class="detail-icon">ML</span><div><p>EDGE INTELLIGENCE / DSP</p><h3>TinyML Gesture Classifier</h3></div><span class="project-live"><i></i> PUBLIC BUILD</span></header>
+            <p class="project-lead">A complete small-footprint machine-learning pipeline that turns six-axis motion signals into recognizable gestures and exports the trained model for embedded deployment.</p>
+            <div class="project-detail-grid">
+              <section><h4>What it does</h4><ul><li>Segments accelerometer and gyroscope streams into fixed analysis windows.</li><li>Extracts statistical motion features including mean, deviation, energy, and axis relationships.</li><li>Trains and evaluates a compact classifier on unseen gesture samples.</li><li>Exports learned parameters as C arrays for integration into microcontroller firmware.</li></ul></section>
+              <aside><h4>Built with</h4><p>Python, NumPy, signal features, classifier training, evaluation metrics, C export, pytest, GitHub Actions</p><div class="build-state"><span>BUILT</span>Training · evaluation · C export</div><div class="build-state next"><span>NEXT</span>Real IMU capture and on-device inference</div></aside>
+            </div>
+            <footer><a class="repo-link" href="https://github.com/TheDeepakChoudhary/tinyml-gesture-classifier" target="_blank" rel="noreferrer">Open repository <span>↗</span></a><span class="checks"><i></i> Automated checks passing</span></footer>
+          </article>
 
-        <article class="timeline-item timeline-support reveal">
-          <div class="timeline-marker"><span>05</span></div>
-          <div class="timeline-meta"><span>WEB / TELEMETRY</span><span>TESTS PASSING</span></div>
-          <div class="timeline-copy">
-            <h3>IoT Telemetry Dashboard</h3>
-            <p><span class="project-purpose">WHAT IT DOES</span>Accepts device telemetry through a REST API, streams updates with Server-Sent Events, and visualizes live readings and history in a responsive interface.</p>
-            <p class="project-state"><b>BUILT</b> API · live stream · dashboard · tests <b>NEXT</b> Database storage and hosted deployment</p>
-            <a class="repo-link" href="https://github.com/TheDeepakChoudhary/iot-telemetry-dashboard" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
-          </div>
-          <div class="timeline-tools"><span>JavaScript</span><span>API</span><span>Cloud</span></div>
-        </article>
+          <article class="project-detail" id="project-algorithms" role="tabpanel" aria-labelledby="project-tab-algorithms" data-project-panel="algorithms" hidden>
+            <header><span class="detail-icon">AL</span><div><p>COMPUTING / ENGINEERING TOOLS</p><h3>Engineering Algorithms Lab</h3></div><span class="project-live"><i></i> PUBLIC BUILD</span></header>
+            <p class="project-lead">A practical algorithms collection focused on the data structures and numerical methods that appear inside embedded, signal-processing, and connected engineering systems.</p>
+            <div class="project-detail-grid">
+              <section><h4>What it does</h4><ul><li>Models streaming sensor storage with circular buffers and efficient lookup structures.</li><li>Implements signal smoothing, correlation, spectral-analysis foundations, and reusable numerical helpers.</li><li>Demonstrates graph routing for connected-device and network problems.</li><li>Pairs readable implementations with examples and unit tests in both Python and C++.</li></ul></section>
+              <aside><h4>Built with</h4><p>Python, C++, data structures, graphs, signal processing, numerical methods, pytest, CTest</p><div class="build-state"><span>BUILT</span>Core algorithms · demos · unit tests</div><div class="build-state next"><span>NEXT</span>FFT implementation and benchmarks</div></aside>
+            </div>
+            <footer><a class="repo-link" href="https://github.com/TheDeepakChoudhary/engineering-algorithms-lab" target="_blank" rel="noreferrer">Open repository <span>↗</span></a><span class="checks"><i></i> Automated checks passing</span></footer>
+          </article>
+
+          <article class="project-detail" id="project-dashboard" role="tabpanel" aria-labelledby="project-tab-dashboard" data-project-panel="dashboard" hidden>
+            <header><span class="detail-icon">IO</span><div><p>SOFTWARE / DEVICE TELEMETRY</p><h3>IoT Telemetry Dashboard</h3></div><span class="project-live"><i></i> PUBLIC BUILD</span></header>
+            <p class="project-lead">A responsive monitoring interface and lightweight backend that make live device readings observable without repeatedly refreshing the browser.</p>
+            <div class="project-detail-grid">
+              <section><h4>What it does</h4><ul><li>Accepts structured device readings through a validated REST endpoint.</li><li>Pushes new readings to connected browsers through Server-Sent Events.</li><li>Displays current values, connection health, and recent measurement history.</li><li>Includes API and interface tests so telemetry behavior remains repeatable.</li></ul></section>
+              <aside><h4>Built with</h4><p>JavaScript, Node.js, REST API, Server-Sent Events, responsive CSS, automated tests, GitHub Actions</p><div class="build-state"><span>BUILT</span>API · live stream · dashboard · tests</div><div class="build-state next"><span>NEXT</span>Persistent database and hosted deployment</div></aside>
+            </div>
+            <footer><a class="repo-link" href="https://github.com/TheDeepakChoudhary/iot-telemetry-dashboard" target="_blank" rel="noreferrer">Open repository <span>↗</span></a><span class="checks"><i></i> Automated checks passing</span></footer>
+          </article>
+        </div>
       </div>
 
       <aside class="github-panel reveal">
