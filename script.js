@@ -9,9 +9,29 @@
   });
 
   const header = document.querySelector(".site-header");
-  const updateHeader = () => header?.classList.toggle("scrolled", window.scrollY > 24);
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
+  const progressBar = document.querySelector(".scroll-progress span");
+  const parallaxItems = [...document.querySelectorAll("[data-parallax]")];
+  let scrollFrame = 0;
+  const updateScrollEffects = () => {
+    header?.classList.toggle("scrolled", window.scrollY > 24);
+    const scrollRange = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    if (progressBar) progressBar.style.transform = `scaleX(${Math.min(1, scrollY / scrollRange)})`;
+    if (!reduceMotion) {
+      parallaxItems.forEach(item => {
+        const rect = item.getBoundingClientRect();
+        const speed = Number(item.dataset.parallax || 0.04);
+        const offset = (rect.top + rect.height / 2 - innerHeight / 2) * speed;
+        item.style.setProperty("--parallax-y", `${Math.max(-42, Math.min(42, offset))}px`);
+      });
+    }
+    scrollFrame = 0;
+  };
+  const requestScrollEffects = () => {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollEffects);
+  };
+  updateScrollEffects();
+  window.addEventListener("scroll", requestScrollEffects, { passive: true });
+  window.addEventListener("resize", requestScrollEffects, { passive: true });
 
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".site-nav");
@@ -74,20 +94,77 @@
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
+  const consoleLines = [...document.querySelectorAll(".console-line")];
+  const consoleStatus = document.getElementById("console-status");
+  const statusMessages = ["FOUNDATIONS ACTIVE", "BUILD PIPELINE READY", "TEST LOOP RUNNING", "HARDWARE NEXT"];
+  let activeConsoleLine = 0;
+  if (consoleLines.length && !reduceMotion) {
+    window.setInterval(() => {
+      consoleLines[activeConsoleLine].classList.remove("active");
+      activeConsoleLine = (activeConsoleLine + 1) % consoleLines.length;
+      consoleLines[activeConsoleLine].classList.add("active");
+      if (consoleStatus) consoleStatus.textContent = statusMessages[activeConsoleLine];
+    }, 1800);
+  }
+
+  const toast = document.querySelector(".toast");
+  const showToast = message => {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    window.setTimeout(() => toast.classList.remove("show"), 1900);
+  };
+  document.getElementById("copy-email")?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("saideepakchoudhary@gmail.com");
+      showToast("Email copied to clipboard");
+    } catch {
+      showToast("Email: saideepakchoudhary@gmail.com");
+    }
+  });
+
   if (finePointer && !reduceMotion) {
     const glow = document.querySelector(".pointer-glow");
+    const cursorRing = document.querySelector(".cursor-ring");
     let pointerX = innerWidth / 2;
     let pointerY = innerHeight / 2;
     let glowX = pointerX;
     let glowY = pointerY;
+    let ringX = pointerX;
+    let ringY = pointerY;
+    let lastSparkAt = 0;
     window.addEventListener("pointermove", event => {
       pointerX = event.clientX;
       pointerY = event.clientY;
+      cursorRing?.classList.add("visible");
+      const now = performance.now();
+      if (now - lastSparkAt > 45 && event.target.closest(".hero, .engineering-visual, .contact")) {
+        lastSparkAt = now;
+        const spark = document.createElement("i");
+        spark.className = "cursor-spark";
+        spark.style.left = `${event.clientX}px`;
+        spark.style.top = `${event.clientY}px`;
+        spark.style.setProperty("--spark-x", `${(Math.random() - 0.5) * 24}px`);
+        spark.style.setProperty("--spark-y", `${12 + Math.random() * 22}px`);
+        document.body.append(spark);
+        spark.addEventListener("animationend", () => spark.remove(), { once: true });
+      }
     }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => cursorRing?.classList.remove("visible"));
+    document.querySelectorAll("a, button, .tilt-card, .timeline-item").forEach(element => {
+      element.addEventListener("pointerenter", () => cursorRing?.classList.add("interactive"));
+      element.addEventListener("pointerleave", () => cursorRing?.classList.remove("interactive"));
+    });
     const animateGlow = () => {
       glowX += (pointerX - glowX) * 0.11;
       glowY += (pointerY - glowY) * 0.11;
+      ringX += (pointerX - ringX) * 0.2;
+      ringY += (pointerY - ringY) * 0.2;
       if (glow) glow.style.transform = `translate(${glowX - 260}px, ${glowY - 260}px)`;
+      if (cursorRing) {
+        cursorRing.style.left = `${ringX}px`;
+        cursorRing.style.top = `${ringY}px`;
+      }
       requestAnimationFrame(animateGlow);
     };
     animateGlow();
@@ -114,6 +191,14 @@
         element.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
       });
       element.addEventListener("pointerleave", () => { element.style.transform = ""; });
+    });
+
+    document.querySelectorAll(".timeline-item").forEach(item => {
+      item.addEventListener("pointermove", event => {
+        const rect = item.getBoundingClientRect();
+        item.style.setProperty("--project-x", `${event.clientX - rect.left}px`);
+        item.style.setProperty("--project-y", `${event.clientY - rect.top}px`);
+      });
     });
   }
 

@@ -6,10 +6,13 @@ An ECE-first personal portfolio for M. Sai Deepak, a second-year Electronics & C
 
 - Reactive circuit-particle canvas
 - Animated oscilloscope hero
-- ECE-dominant learning paths and project roadmap
+- Professional About and education/background narrative
+- ECE-dominant learning map with an expanding technical toolkit
 - Live links to five tested GitHub repositories
+- Detailed "What it does / Built / Next" project case studies
+- Original electronics imagery and a real telemetry-dashboard preview
 - Pointer-aware card tilt and magnetic controls
-- Scroll reveals, active navigation, and Bengaluru clock
+- Scroll progress, parallax imagery, scan lines, cursor trails, live console, active navigation, and Bengaluru clock
 - Responsive mobile navigation and reduced-motion support
 - Semantic HTML and keyboard-friendly interactions
 
