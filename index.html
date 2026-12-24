@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="M. Sai Deepak — Electronics and Communication Engineering student at NMIT, Bengaluru, exploring embedded systems, VLSI, signal processing, and the software that powers them.">
+  <meta name="theme-color" content="#05070f">
+  <meta property="og:title" content="M. Sai Deepak — ECE Portfolio">
+  <meta property="og:description" content="Building at the intersection of circuits, code, and intelligent systems.">
+  <meta property="og:type" content="website">
+  <title>M. Sai Deepak — ECE Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070f'/%3E%3Cpath d='M13 20h15l8 12-8 12H13l8-12-8-12Zm38 0H38l8 12-8 12h13l-8-12 8-12Z' fill='none' stroke='%2368f9c9' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"M. Sai Deepak","email":"mailto:saideepakchoudhary@gmail.com","telephone":"+91 98212 45069","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"affiliation":{"@type":"CollegeOrUniversity","name":"Nitte Meenakshi Institute of Technology"},"sameAs":["https://github.com/TheDeepakChoudhary"]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="loading-screen" aria-hidden="true">
+    <div class="loading-mark"><span></span><span></span><span></span></div>
+    <p>INITIALIZING PORTFOLIO</p>
+  </div>
+
+  <canvas id="circuit-canvas" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="pointer-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand magnetic" href="#home" aria-label="Sai Deepak, back to home">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M5 13h15l7 11-7 11H5l7-11L5 13Zm38 0H31l7 11-7 11h12l-7-11 7-11Z"></path>
+        <circle cx="24" cy="24" r="2.5"></circle>
+      </svg>
+      <span>MSD<span class="brand-dot">.</span></span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span>
+      <span class="sr-only">Open menu</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+      <a href="#about"><span>01</span>About</a>
+      <a href="#focus"><span>02</span>Focus</a>
+      <a href="#roadmap"><span>03</span>Roadmap</a>
+      <a href="#contact"><span>04</span>Contact</a>
+    </nav>
+
+    <a class="header-cta magnetic" href="mailto:saideepakchoudhary@gmail.com">
+      Let’s connect <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero section-shell">
+      <div class="hero-kicker reveal">
+        <span class="signal-dot"></span>
+        <span>ECE STUDENT · BENGALURU</span>
+        <span class="hero-frequency">2.4 GHz</span>
+      </div>
+
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">Hello, I’m</p>
+          <h1 class="reveal">
+            <span>M. Sai</span>
+            <span class="outline-text">Deepak</span>
+          </h1>
+          <p class="hero-statement reveal">
+            Learning to build the systems<br>
+            <span class="switching-words" aria-label="from silicon to signals to software">
+              <span>from silicon.</span>
+              <span>behind signals.</span>
+              <span>where hardware meets code.</span>
+            </span>
+          </p>
+          <div class="hero-actions reveal">
+            <a class="primary-button magnetic" href="#focus">
+              Explore my direction
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"></path></svg>
+            </a>
+            <a class="text-link" href="#contact">Get in touch <span>↗</span></a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="Interactive electronics illustration">
+          <div class="scope-card tilt-card">
+            <div class="scope-head">
+              <span>OSCILLOSCOPE / CH-01</span>
+              <span class="scope-live"><i></i> LIVE</span>
+            </div>
+            <svg class="waveform" viewBox="0 0 600 260" role="img" aria-label="Animated signal waveform">
+              <defs>
+                <linearGradient id="signal-gradient" x1="0" x2="1">
+                  <stop offset="0" stop-color="#68f9c9" stop-opacity="0"></stop>
+                  <stop offset=".18" stop-color="#68f9c9"></stop>
+                  <stop offset=".65" stop-color="#70a5ff"></stop>
+                  <stop offset="1" stop-color="#b692ff" stop-opacity="0"></stop>
+                </linearGradient>
+                <filter id="signal-glow" x="-20%" y="-50%" width="140%" height="200%">
+                  <feGaussianBlur stdDeviation="5" result="blur"></feGaussianBlur>
+                  <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+                </filter>
+              </defs>
+              <g class="scope-grid">
+                <path d="M0 52h600M0 104h600M0 156h600M0 208h600"></path>
+                <path d="M75 0v260M150 0v260M225 0v260M300 0v260M375 0v260M450 0v260M525 0v260"></path>
+              </g>
+              <path class="signal-shadow" d="M0 132 C28 132 35 125 50 132 S78 141 95 132 S118 121 135 132 L158 132 L166 92 L176 180 L190 48 L204 211 L220 108 L235 150 L250 132 C280 132 284 109 303 132 S332 156 350 132 S380 110 400 132 L420 132 L429 91 L440 179 L454 49 L468 210 L483 108 L498 149 L515 132 C542 132 558 115 575 132 S590 140 600 132"></path>
+              <path class="signal-line" pathLength="1" d="M0 132 C28 132 35 125 50 132 S78 141 95 132 S118 121 135 132 L158 132 L166 92 L176 180 L190 48 L204 211 L220 108 L235 150 L250 132 C280 132 284 109 303 132 S332 156 350 132 S380 110 400 132 L420 132 L429 91 L440 179 L454 49 L468 210 L483 108 L498 149 L515 132 C542 132 558 115 575 132 S590 140 600 132"></path>
+            </svg>
+            <div class="scope-readings">
+              <div><span>FREQUENCY</span><strong>1.00 kHz</strong></div>
+              <div><span>AMPLITUDE</span><strong>3.30 V</strong></div>
+              <div><span>STATUS</span><strong>LEARNING</strong></div>
+            </div>
+          </div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="chip-label chip-label-a">MCU</div>
+          <div class="chip-label chip-label-b">DSP</div>
+          <div class="chip-label chip-label-c">FPGA</div>
+        </div>
+      </div>
+
+      <div class="hero-footer reveal">
+        <div class="scroll-cue"><span></span> Scroll to explore</div>
+        <div class="location-time">
+          <span>BENGALURU, IN</span>
+          <strong id="india-time">--:--:-- IST</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about section-shell section-pad">
+      <div class="section-heading reveal">
+        <div><span class="section-index">01</span><span class="section-line"></span></div>
+        <p>ABOUT / BACKGROUND</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-title reveal">
+          <h2>Curious about what<br><em>happens under the hood.</em></h2>
+        </div>
+        <div class="about-copy reveal">
+          <p class="large-copy">I’m a second-year Electronics &amp; Communication Engineering student at Nitte Meenakshi Institute of Technology, Bengaluru.</p>
+          <p>I’m early in the journey—and that’s the exciting part. My goal is to build strong foundations in circuits, embedded computing, digital design, and signal processing, then use software to turn those ideas into working systems.</p>
+          <p class="honesty-note"><span>HONEST MODE</span> This portfolio shows where I’m going, not expertise I haven’t earned yet. Follow along as the roadmap becomes real projects.</p>
+        </div>
+      </div>
+
+      <div class="about-stats reveal">
+        <article class="stat-card tilt-card">
+          <span class="stat-label">CURRENT STAGE</span>
+          <strong>02<sup>nd</sup></strong>
+          <p>Year of ECE</p>
+        </article>
+        <article class="stat-card tilt-card">
+          <span class="stat-label">PRIMARY DOMAIN</span>
+          <strong>ECE</strong>
+          <p>Hardware-first thinking</p>
+        </article>
+        <article class="stat-card tilt-card">
+          <span class="stat-label">LEARNING PATHS</span>
+          <strong>05</strong>
+          <p>3 core ECE · 2 supporting CS</p>
+        </article>
+        <article class="stat-card stat-card-wide tilt-card">
+          <span class="stat-label">INSTITUTE</span>
+          <strong>NMIT</strong>
+          <p>Nitte Meenakshi Institute of Technology · Bengaluru</p>
+          <svg viewBox="0 0 180 55" aria-hidden="true"><path d="M2 41h22V23h24v18h23V9h24v32h24V28h23v13h36"></path><circle cx="71" cy="9" r="3"></circle></svg>
+        </article>
+      </div>
+    </section>
+
+    <section id="focus" class="focus section-pad">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <div><span class="section-index">02</span><span class="section-line"></span></div>
+          <p>FUTURE-READY FOCUS</p>
+        </div>
+
+        <div class="focus-intro reveal">
+          <h2>Three core ECE tracks.<br><span>Two software multipliers.</span></h2>
+          <p>A practical learning stack for building intelligent electronic systems—from the transistor and RTL level to firmware, data, and interfaces.</p>
+        </div>
+
+        <div class="focus-layout">
+          <div class="track-label reveal">
+            <span>CORE / ECE</span>
+            <p>The main signal</p>
+          </div>
+
+          <div class="skill-grid ece-grid">
+            <article class="skill-card skill-primary tilt-card reveal">
+              <div class="skill-top"><span>01</span><span class="skill-status">LEARNING PATH</span></div>
+              <div class="skill-icon chip-icon" aria-hidden="true">
+                <span></span><i></i><i></i><i></i><i></i>
+              </div>
+              <h3>Embedded Systems<br>&amp; IoT</h3>
+              <p>Programming microcontrollers and connecting real sensors, devices, and communication protocols.</p>
+              <ul><li>C / C++</li><li>ESP32 / STM32</li><li>UART · I²C · SPI</li><li>MQTT</li></ul>
+              <div class="skill-signal"><span></span><span></span><span></span><span></span><span></span></div>
+            </article>
+
+            <article class="skill-card skill-primary tilt-card reveal">
+              <div class="skill-top"><span>02</span><span class="skill-status">LEARNING PATH</span></div>
+              <div class="skill-icon logic-icon" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <h3>VLSI &amp; Digital<br>Design</h3>
+              <p>Understanding how digital hardware is described, simulated, synthesized, and implemented on silicon.</p>
+              <ul><li>Digital Logic</li><li>Verilog / SystemVerilog</li><li>FPGA</li><li>CMOS Basics</li></ul>
+              <div class="skill-signal"><span></span><span></span><span></span><span></span><span></span></div>
+            </article>
+
+            <article class="skill-card skill-primary tilt-card reveal">
+              <div class="skill-top"><span>03</span><span class="skill-status">LEARNING PATH</span></div>
+              <div class="skill-icon wave-icon" aria-hidden="true">
+                <svg viewBox="0 0 100 55"><path d="M1 29h16l6-18 9 36 11-25 9 14 8-8h39"></path></svg>
+              </div>
+              <h3>Signal Processing<br>&amp; Edge AI</h3>
+              <p>Turning raw signals into information and running intelligent models close to the sensor.</p>
+              <ul><li>Signals &amp; Systems</li><li>DSP</li><li>MATLAB / Python</li><li>TinyML</li></ul>
+              <div class="skill-signal"><span></span><span></span><span></span><span></span><span></span></div>
+            </article>
+          </div>
+
+          <div class="track-label support-label reveal">
+            <span>SUPPORT / CSE</span>
+            <p>Software that amplifies the hardware</p>
+          </div>
+
+          <div class="skill-grid cs-grid">
+            <article class="skill-card skill-support tilt-card reveal">
+              <div class="skill-top"><span>04</span><span class="skill-status">SOFTWARE MULTIPLIER</span></div>
+              <div>
+                <h3>Programming &amp;<br>Problem Solving</h3>
+                <p>Writing efficient code and building the algorithmic thinking needed for firmware and engineering tools.</p>
+              </div>
+              <ul><li>Python</li><li>C++</li><li>Data Structures</li><li>Algorithms</li></ul>
+            </article>
+            <article class="skill-card skill-support tilt-card reveal">
+              <div class="skill-top"><span>05</span><span class="skill-status">SOFTWARE MULTIPLIER</span></div>
+              <div>
+                <h3>Web, Cloud<br>&amp; Git</h3>
+                <p>Creating dashboards for devices, storing telemetry, collaborating, and documenting every build in public.</p>
+              </div>
+              <ul><li>HTML / CSS / JS</li><li>REST APIs</li><li>Cloud Basics</li><li>Git &amp; GitHub</li></ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="roadmap section-shell section-pad">
+      <div class="section-heading reveal">
+        <div><span class="section-index">03</span><span class="section-line"></span></div>
+        <p>BUILD ROADMAP</p>
+      </div>
+
+      <div class="roadmap-head reveal">
+        <h2>Learn it. Wire it.<br><em>Make it work.</em></h2>
+        <p>Five projects designed to turn each learning track into visible proof on GitHub.</p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <div class="timeline-marker"><span>01</span></div>
+          <div class="timeline-meta"><span>FOUNDATION</span><span>ECE</span></div>
+          <div class="timeline-copy">
+            <h3>ESP32 Smart Environment Node</h3>
+            <p>Read temperature, humidity, and air quality sensors; transmit live data over Wi-Fi using MQTT.</p>
+            <a class="repo-link" href="https://github.com/TheDeepakChoudhary/esp32-environment-node" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
+          </div>
+          <div class="timeline-tools"><span>ESP32</span><span>C++</span><span>MQTT</span></div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-marker"><span>02</span></div>
+          <div class="timeline-meta"><span>DIGITAL DESIGN</span><span>ECE</span></div>
+          <div class="timeline-copy">
+            <h3>FPGA Traffic Controller</h3>
+            <p>Design and simulate a finite-state machine in Verilog, then deploy it to an FPGA board.</p>
+            <a class="repo-link" href="https://github.com/TheDeepakChoudhary/fpga-traffic-controller" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
+          </div>
+          <div class="timeline-tools"><span>Verilog</span><span>FSM</span><span>FPGA</span></div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-marker"><span>03</span></div>
+          <div class="timeline-meta"><span>INTELLIGENT EDGE</span><span>ECE</span></div>
+          <div class="timeline-copy">
+            <h3>TinyML Gesture Classifier</h3>
+            <p>Collect IMU signals, train a compact model, and run gesture recognition directly on a microcontroller.</p>
+            <a class="repo-link" href="https://github.com/TheDeepakChoudhary/tinyml-gesture-classifier" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
+          </div>
+          <div class="timeline-tools"><span>DSP</span><span>TinyML</span><span>IMU</span></div>
+        </article>
+
+        <article class="timeline-item timeline-support reveal">
+          <div class="timeline-marker"><span>04</span></div>
+          <div class="timeline-meta"><span>CODE LAB</span><span>CSE</span></div>
+          <div class="timeline-copy">
+            <h3>Engineering Algorithms Lab</h3>
+            <p>A clean collection of C++ and Python implementations with tests, notes, and visual examples.</p>
+            <a class="repo-link" href="https://github.com/TheDeepakChoudhary/engineering-algorithms-lab" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
+          </div>
+          <div class="timeline-tools"><span>C++</span><span>Python</span><span>DSA</span></div>
+        </article>
+
+        <article class="timeline-item timeline-support reveal">
+          <div class="timeline-marker"><span>05</span></div>
+          <div class="timeline-meta"><span>CONNECTED SYSTEM</span><span>CSE</span></div>
+          <div class="timeline-copy">
+            <h3>IoT Telemetry Dashboard</h3>
+            <p>Visualize live sensor data in a responsive web dashboard backed by a lightweight cloud API.</p>
+            <a class="repo-link" href="https://github.com/TheDeepakChoudhary/iot-telemetry-dashboard" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
+          </div>
+          <div class="timeline-tools"><span>JavaScript</span><span>API</span><span>Cloud</span></div>
+        </article>
+      </div>
+
+      <aside class="github-panel reveal">
+        <div class="github-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.2c-3.18.7-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.7.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.52-2.54-.29-5.21-1.27-5.21-5.65 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.03 0 0 .96-.31 3.14 1.17A10.9 10.9 0 0 1 12 6.18c.97 0 1.94.13 2.85.38 2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.74.11 3.03.74.8 1.18 1.82 1.18 3.07 0 4.39-2.68 5.35-5.23 5.64.41.36.78 1.06.78 2.14v3.18c0 .3.2.66.79.55A11.4 11.4 0 0 0 12 .8Z"></path></svg>
+        </div>
+        <div>
+          <span class="panel-kicker">PUBLIC BUILD LOG</span>
+          <h3>The roadmap is ready for GitHub.</h3>
+          <p>Each project will become a documented repository with schematics, code, experiments, and lessons learned.</p>
+        </div>
+        <a id="github-link" class="github-button magnetic" href="https://github.com/TheDeepakChoudhary" target="_blank" rel="noreferrer" aria-label="View Sai Deepak's GitHub profile">
+          View GitHub profile <span>↗</span>
+        </a>
+      </aside>
+    </section>
+
+    <section id="contact" class="contact section-pad">
+      <div class="contact-orb" aria-hidden="true"></div>
+      <div class="section-shell">
+        <div class="section-heading light reveal">
+          <div><span class="section-index">04</span><span class="section-line"></span></div>
+          <p>CONTACT / CONNECT</p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-main reveal">
+            <p class="contact-kicker"><span></span> OPEN TO LEARNING, COLLABORATING &amp; BUILDING</p>
+            <h2>Have an idea with<br><em>circuits inside?</em></h2>
+            <a class="contact-email" href="mailto:saideepakchoudhary@gmail.com">
+              <span>saideepakchoudhary</span><span>@gmail.com</span>
+              <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 23 23 5M10 5h13v13"></path></svg>
+            </a>
+          </div>
+
+          <div class="contact-details reveal">
+            <div>
+              <span>CALL</span>
+              <a href="tel:+919821245069">+91 98212 45069</a>
+            </div>
+            <div>
+              <span>BASED IN</span>
+              <p>Bengaluru, Karnataka<br>India</p>
+            </div>
+            <div>
+              <span>STUDYING AT</span>
+              <p>Nitte Meenakshi Institute<br>of Technology</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <p>© <span id="year"></span> M. Sai Deepak</p>
+          <p>ENGINEER IN THE MAKING <span>·</span> SIGNAL ON</p>
+          <a href="#home">Back to top ↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" role="status" aria-live="polite">Copied to clipboard</div>
+  <script src="script.js"></script>
+</body>
+</html>
